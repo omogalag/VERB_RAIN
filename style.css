@@ -21,3 +21,8 @@
 
 /* v1.11 */
 #sendRecord .send-sprite{width:40px;height:44px;flex:none;image-rendering:pixelated;position:static;display:block}#sendRecord[data-state="checking"]{color:#ffdf84}#sendRecord{font-size:clamp(11px,4vw,15px)}
+
+/* v1.12: preserve the original palette; animate the receipt heart. */
+#sendRecord[data-state="saved"]{color:#ffdf84}
+#sendRecord .send-heart{animation:sendBeat .95s steps(3,end) infinite!important}
+@media(prefers-reduced-motion:reduce){#sendRecord .send-heart{animation:none!important}}
