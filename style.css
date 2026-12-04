@@ -5,3 +5,5 @@
 .stats>div{min-width:0}.stats>div:last-child{text-align:right}.stats b{font-variant-numeric:tabular-nums;font-size:clamp(15px,5vw,20px)}.stats #timer{font-size:clamp(15px,5vw,20px)}
 
 .life{gap:5px}.life #hearts{flex:0 0 auto;gap:3px}.life #hearts svg{width:clamp(14px,5.1vw,21px);height:auto}.life #misses{display:flex;align-items:center;gap:3px;margin-left:4px;margin-right:auto}.life #misses svg{width:clamp(12px,4vw,17px);height:auto}.life button{flex-shrink:0;padding:4px 7px}
+
+#sync{display:block;flex:none;text-align:center;font-size:clamp(13px,4.2vw,17px);font-weight:bold;line-height:1.25;min-height:0;padding:0;overflow-wrap:anywhere}#sync:empty{display:none}#sync:not(:empty){padding:5px 2px}#sync[data-state="sent"]{color:#69e3a3}#sync[data-state="pending"]{color:#ffdf84}#sync[data-state="local"]{color:#b0cbd0}
