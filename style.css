@@ -9,3 +9,5 @@
 #sync{display:block;flex:none;text-align:center;font-size:clamp(13px,4.2vw,17px);font-weight:bold;line-height:1.25;min-height:0;padding:0;overflow-wrap:anywhere}#sync:empty{display:none}#sync:not(:empty){padding:5px 2px}#sync[data-state="sent"]{color:#69e3a3}#sync[data-state="pending"]{color:#ffdf84}#sync[data-state="local"]{color:#b0cbd0}
 
 #sync[data-state="playing"]{color:#69e3d2}
+
+#sync[data-state="saved"],#sync[data-state="unsaved"]{color:#ffdf84}
