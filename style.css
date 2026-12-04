@@ -11,3 +11,5 @@
 #sync[data-state="playing"]{color:#69e3d2}
 
 #sync[data-state="saved"],#sync[data-state="unsaved"]{color:#ffdf84}
+
+#sendArea{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}#sendRecord{width:100%;min-height:38px;background:#69e3d2;color:#123139;border:0;font-size:15px;box-shadow:0 2px #287c78}#sendRecord:disabled{opacity:.7}#sendArea #sync{font-size:12px}#modalRank[hidden]{display:none!important}
