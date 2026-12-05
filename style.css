@@ -28,16 +28,38 @@
 @media(prefers-reduced-motion:reduce){#sendRecord .send-heart{animation:none!important}}
 
 /* v1.13: edge-to-edge mobile cover, genuine pixel title. */
-
+header h1{line-height:0;letter-spacing:0;text-shadow:none}header h1 .pixel-title{width:clamp(145px,48vw,210px);height:auto;display:block}header small{margin-top:-1px}
 #app[data-screen="home"]{padding:0;gap:0}#app[data-screen="home"]>header{display:none}#app[data-screen="home"] #stage{border:0;border-radius:0}#home{display:grid;grid-template-rows:minmax(100px,1fr) auto minmax(12px,.32fr);justify-items:center;align-content:stretch;gap:0;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));touch-action:pan-y}
 .cover-brand{width:min(100%,390px);align-self:center;position:relative;isolation:isolate;text-align:center;padding:18px 0 0}.cover-brand .pixel-title{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 3px 0 #25465355)}.cover-clouds{position:absolute;inset:-2px 0 auto;z-index:-1;opacity:.95}.cover-clouds svg{width:100%;height:auto}.cover-brand span{display:inline-block;color:#254653;background:#e3eeead9;padding:4px 10px;font-size:12px;font-weight:bold;box-shadow:2px 2px #6c9ea9}
 .home-controls{display:flex;flex-direction:column;align-items:center;width:100%;gap:9px;align-self:center}.home-controls #hero{height:clamp(76px,16dvh,132px)}.home-controls input,.home-controls button{max-width:310px}.home-controls #notice:empty{display:none}.home-controls #notice{max-width:310px}.home-controls label{font-weight:bold;font-size:12px}.home-controls .speech{margin-bottom:5px}.home-controls button{min-height:44px}.home-controls #ranking{background:#254653;color:#e4f6f4}
 @media(max-height:650px){#home{grid-template-rows:minmax(85px,1fr) auto minmax(6px,.12fr);padding:8px 12px}.cover-brand{width:min(84%,310px);padding-top:7px}.home-controls{gap:5px}.home-controls #hero{height:clamp(55px,13dvh,95px)}.home-controls button{min-height:36px}.home-controls input{padding:8px}.cover-brand span{font-size:10px}}
 
-/* v1.14: reference logo, home only. */
-#home{grid-template-rows:minmax(0,31%) auto minmax(0,1fr);align-content:stretch;justify-content:stretch;overflow-y:auto}
-.cover-brand{width:min(72%,320px);align-self:start;padding:clamp(15px,4.5dvh,42px) 0 0;display:flex;flex-direction:column;align-items:center;gap:5px}
-.cover-brand .cover-logo{display:block;width:100%;height:auto;max-height:19dvh;object-fit:contain}
-.cover-brand span{background:none;box-shadow:none;padding:0;color:#254653;font-weight:bold;font-size:12px}
-.home-controls{align-self:start}
-@media(max-height:650px){#home{grid-template-rows:minmax(0,29%) auto minmax(0,1fr)}.cover-brand{padding-top:10px;width:min(68%,270px)}.cover-brand .cover-logo{max-height:17dvh}.cover-brand span{font-size:10px}}
+/* v1.14 — presentation only; no changes to game or storage code. */
+header{gap:7px;align-items:center;justify-content:center}
+header>svg{width:42px;height:42px;flex:none}
+header>div{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+header h1 .pixel-title{width:clamp(140px,43vw,200px);height:auto}
+header small{text-align:left;margin:0;font-size:10px;line-height:1.15;padding-left:2px}
+#home{grid-template-rows:minmax(105px,1fr) auto minmax(8px,.16fr)}
+.cover-brand{width:min(86%,330px);padding:0;overflow:visible;align-self:center;isolation:isolate}
+.cover-brand .pixel-title{width:100%;height:auto;filter:none;z-index:1}
+.cover-brand span{position:relative;z-index:1;color:#254653;background:none;box-shadow:none;padding:3px 0;font-size:12px}
+.cover-clouds{position:absolute;inset:-38px -8% -24px;overflow:hidden;z-index:-1;opacity:.92;pointer-events:none}
+.logo-cloud{position:absolute;left:-120px;animation:coverCloudMove linear infinite}
+.logo-cloud svg{width:100%;height:auto;display:block}
+.cloud-1{width:86px;top:4px;animation-duration:23s;animation-delay:-9s}
+.cloud-2{width:112px;top:39px;animation-duration:32s;animation-delay:-23s}
+.cloud-3{width:49px;top:23px;animation-duration:27s;animation-delay:-2s}
+.cloud-4{width:65px;bottom:1px;animation-duration:37s;animation-delay:-18s}
+@keyframes coverCloudMove{from{left:-120px}to{left:110%}}
+.home-controls,#modal{gap:8px}
+#home .home-controls input,#home .home-controls button,#modal>button,#modal #sendArea,#modal #sendRecord,#board #back{width:100%;max-width:310px;min-height:48px;height:48px;box-sizing:border-box;border-radius:4px;margin:0;font-size:14px;line-height:1.2}
+#home .home-controls button,#modal button,#board button{font-family:monospace;font-weight:bold;font-size:14px;border:1px solid #527c83;border-radius:4px;box-sizing:border-box}
+#home .home-controls input{padding:0 11px;font-family:monospace;font-weight:normal;font-size:16px}
+#home .home-controls button.primary,#modal button.primary{border:1px solid #69e3d2;box-shadow:inset 0 -3px #287c78}
+#modal #sendRecord{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 8px}
+#modal #sendRecord .send-sprite{width:34px;height:39px}
+#board .tabs{gap:8px}#board .tabs button{height:48px;min-height:48px;max-width:none;width:0}
+#board #back{flex:none}
+@media(max-height:650px){#home{grid-template-rows:minmax(76px,1fr) auto minmax(4px,.08fr)}.cover-brand{width:min(76%,290px)}.home-controls,#modal{gap:8px}#home .home-controls input,#home .home-controls button,#modal>button,#modal #sendArea,#modal #sendRecord,#board #back,#board .tabs button{height:42px;min-height:42px}#modal #sendRecord .send-sprite{height:34px;width:31px}}
+@media(prefers-reduced-motion:reduce){.logo-cloud{animation:none}.cloud-1{left:8%}.cloud-2{left:65%}.cloud-3{left:38%}.cloud-4{left:18%}}
