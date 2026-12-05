@@ -26,3 +26,18 @@
 #sendRecord[data-state="saved"]{color:#ffdf84}
 #sendRecord .send-heart{animation:sendBeat .95s steps(3,end) infinite!important}
 @media(prefers-reduced-motion:reduce){#sendRecord .send-heart{animation:none!important}}
+
+/* v1.13: edge-to-edge mobile cover, genuine pixel title. */
+
+#app[data-screen="home"]{padding:0;gap:0}#app[data-screen="home"]>header{display:none}#app[data-screen="home"] #stage{border:0;border-radius:0}#home{display:grid;grid-template-rows:minmax(100px,1fr) auto minmax(12px,.32fr);justify-items:center;align-content:stretch;gap:0;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));touch-action:pan-y}
+.cover-brand{width:min(100%,390px);align-self:center;position:relative;isolation:isolate;text-align:center;padding:18px 0 0}.cover-brand .pixel-title{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 3px 0 #25465355)}.cover-clouds{position:absolute;inset:-2px 0 auto;z-index:-1;opacity:.95}.cover-clouds svg{width:100%;height:auto}.cover-brand span{display:inline-block;color:#254653;background:#e3eeead9;padding:4px 10px;font-size:12px;font-weight:bold;box-shadow:2px 2px #6c9ea9}
+.home-controls{display:flex;flex-direction:column;align-items:center;width:100%;gap:9px;align-self:center}.home-controls #hero{height:clamp(76px,16dvh,132px)}.home-controls input,.home-controls button{max-width:310px}.home-controls #notice:empty{display:none}.home-controls #notice{max-width:310px}.home-controls label{font-weight:bold;font-size:12px}.home-controls .speech{margin-bottom:5px}.home-controls button{min-height:44px}.home-controls #ranking{background:#254653;color:#e4f6f4}
+@media(max-height:650px){#home{grid-template-rows:minmax(85px,1fr) auto minmax(6px,.12fr);padding:8px 12px}.cover-brand{width:min(84%,310px);padding-top:7px}.home-controls{gap:5px}.home-controls #hero{height:clamp(55px,13dvh,95px)}.home-controls button{min-height:36px}.home-controls input{padding:8px}.cover-brand span{font-size:10px}}
+
+/* v1.14: reference logo, home only. */
+#home{grid-template-rows:minmax(0,31%) auto minmax(0,1fr);align-content:stretch;justify-content:stretch;overflow-y:auto}
+.cover-brand{width:min(72%,320px);align-self:start;padding:clamp(15px,4.5dvh,42px) 0 0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.cover-brand .cover-logo{display:block;width:100%;height:auto;max-height:19dvh;object-fit:contain}
+.cover-brand span{background:none;box-shadow:none;padding:0;color:#254653;font-weight:bold;font-size:12px}
+.home-controls{align-self:start}
+@media(max-height:650px){#home{grid-template-rows:minmax(0,29%) auto minmax(0,1fr)}.cover-brand{padding-top:10px;width:min(68%,270px)}.cover-brand .cover-logo{max-height:17dvh}.cover-brand span{font-size:10px}}
